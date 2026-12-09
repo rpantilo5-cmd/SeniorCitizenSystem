@@ -40,6 +40,8 @@ class RegisteredUserController extends Controller
             'name' => $request->name,
             'email' => $request->email,
             'role' => 'resident',
+            'senior_link_status' => 'pending',
+            'senior_link_requested_at' => now(),
             'password' => Hash::make($request->password),
         ]);
 

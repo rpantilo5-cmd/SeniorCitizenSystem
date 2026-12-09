@@ -32,5 +32,15 @@ class DatabaseSeeder extends Seeder
                 'role' => 'admin',
             ]
         );
+
+        // 3. Resident Account
+        User::updateOrCreate(
+            ['email' => 'resident@gmail.com'],
+            [
+                'name' => 'Resident User',
+                'password' => Hash::make('password123'),
+                'role' => 'resident',
+            ]
+        );
     }
 }

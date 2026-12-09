@@ -1,12 +1,12 @@
 <x-guest-layout>
     <!-- Main Floating Card Container -->
-    <div class="w-full max-w-5xl bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col md:flex-row relative min-h-[580px]">
+    <div class="w-full bg-white rounded-2xl shadow-xl overflow-hidden flex flex-col md:flex-row relative min-h-[560px] border border-slate-200">
         
         <!-- LEFT SIDE: Curved Blue Banner with Old Image & Circle Accent -->
-        <div class="w-full md:w-1/2 bg-gradient-to-br from-blue-700 to-blue-500 text-white p-10 flex flex-col justify-between relative overflow-hidden rounded-r-[80px] md:rounded-r-[140px] z-10 shadow-xl">
+        <div class="w-full md:w-[44%] bg-gradient-to-br from-emerald-950 to-emerald-800 text-white p-9 md:p-12 flex flex-col justify-between relative overflow-hidden z-10">
             
             <!-- Overlay Image (Lumang Senior Picture Background) -->
-            <div class="absolute inset-0 bg-cover bg-center opacity-30 mix-blend-overlay" style="background-image: url('https://images.unsplash.com/photo-1581579438747-1dc8d1e2726f?q=80&w=1200&auto=format&fit=crop');"></div>
+            <div class="absolute inset-0 opacity-20" style="background:radial-gradient(circle at 15% 20%,#e5bd76 0,transparent 34%),radial-gradient(circle at 90% 80%,#5ba47a 0,transparent 40%)"></div>
 
             <!-- Content -->
             <div class="relative z-20 my-auto">
@@ -18,10 +18,10 @@
                 </div>
 
                 <h1 class="text-4xl font-extrabold tracking-wide uppercase mb-2">WELCOME</h1>
-                <p class="text-xl font-medium text-blue-100">Integrated Senior Citizen System</p>
-                <p class="text-sm text-blue-200 mt-3 leading-relaxed">
+                <p class="text-xl font-medium text-emerald-100">Senior citizen services, thoughtfully managed.</p>
+                <p class="text-sm text-emerald-100/80 mt-3 leading-relaxed">
                     Assistance & Benefits Monitoring Portal<br>
-                    <span class="text-xs font-semibold uppercase tracking-wider text-blue-300">Barangay Anomar Coverage Area</span>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-amber-200">Barangay Anomar</span>
                 </p>
             </div>
 
@@ -30,7 +30,7 @@
         </div>
 
         <!-- RIGHT SIDE: Form Section -->
-        <div class="w-full md:w-1/2 p-8 md:p-12 flex flex-col justify-center bg-white z-0">
+        <div class="w-full md:flex-1 p-8 md:p-14 flex flex-col justify-center bg-white z-0">
             <div class="mb-6">
                 <h2 class="text-3xl font-bold text-slate-800 tracking-tight">Sign in</h2>
                 <p class="text-xs text-slate-400 mt-1">Please enter your account details below</p>
@@ -44,7 +44,7 @@
 
                 <div>
                     <label for="role" class="block text-xs font-semibold text-slate-500 uppercase mb-1">Log in as:</label>
-                    <select id="role" name="role" class="w-full rounded-xl border-slate-200 bg-slate-50 text-slate-700 focus:border-blue-500 focus:bg-white focus:ring-blue-500 text-sm py-3 shadow-sm transition" required>
+                    <select id="role" name="role" class="w-full rounded-xl border-slate-200 bg-slate-50 text-slate-700 focus:border-emerald-700 focus:bg-white focus:ring-emerald-700 text-sm py-3 shadow-sm transition" required>
                         <option value="admin">Admin</option>
                         <option value="resident">Resident</option>
                     </select>
@@ -53,25 +53,25 @@
                 <!-- Email -->
                 <div>
                     <label for="email" class="block text-xs font-semibold text-slate-500 uppercase mb-1">Email</label>
-                    <input id="email" type="email" name="email" value="{{ old('email') }}" placeholder="user@gmail.com" class="w-full rounded-xl border-slate-200 bg-slate-50 text-slate-700 focus:border-blue-500 focus:bg-white focus:ring-blue-500 text-sm py-3 shadow-sm transition" required autofocus autocomplete="username" />
+                    <input id="email" type="email" name="email" value="{{ old('email') }}" placeholder="user@gmail.com" class="w-full rounded-xl border-slate-200 bg-slate-50 text-slate-700 focus:border-emerald-700 focus:bg-white focus:ring-emerald-700 text-sm py-3 shadow-sm transition" required autofocus autocomplete="username" />
                     <x-input-error :messages="$errors->get('email')" class="mt-1" />
                 </div>
 
                 <!-- Password -->
                 <div>
                     <label for="password" class="block text-xs font-semibold text-slate-500 uppercase mb-1">Password</label>
-                    <input id="password" type="password" name="password" placeholder="••••••••" class="w-full rounded-xl border-slate-200 bg-slate-50 text-slate-700 focus:border-blue-500 focus:bg-white focus:ring-blue-500 text-sm py-3 shadow-sm transition" required autocomplete="current-password" />
+                    <input id="password" type="password" name="password" placeholder="••••••••" class="w-full rounded-xl border-slate-200 bg-slate-50 text-slate-700 focus:border-emerald-700 focus:bg-white focus:ring-emerald-700 text-sm py-3 shadow-sm transition" required autocomplete="current-password" />
                     <x-input-error :messages="$errors->get('password')" class="mt-1" />
                 </div>
 
                 <!-- Remember Me & Forgot Password -->
                 <div class="flex items-center justify-between text-sm pt-1">
                     <label for="remember_me" class="inline-flex items-center cursor-pointer">
-                        <input id="remember_me" type="checkbox" class="rounded border-slate-300 text-blue-600 shadow-sm focus:ring-blue-500" name="remember">
+                        <input id="remember_me" type="checkbox" class="rounded border-slate-300 text-emerald-700 shadow-sm focus:ring-emerald-700" name="remember">
                         <span class="ms-2 text-xs text-slate-500">Remember me</span>
                     </label>
                     @if (Route::has('password.request'))
-                        <a class="text-xs text-blue-600 hover:text-blue-800 font-semibold transition" href="{{ route('password.request') }}">
+                        <a class="text-xs text-emerald-700 hover:text-emerald-900 font-semibold transition" href="{{ route('password.request') }}">
                             Forgot Password?
                         </a>
                     @endif
@@ -79,7 +79,7 @@
 
                 <!-- Log In Button -->
                 <div class="pt-2">
-                    <button type="submit" class="w-full py-3.5 px-4 bg-blue-900 hover:bg-blue-800 text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-lg hover:shadow-blue-900/30 transition duration-200">
+                    <button type="submit" class="w-full py-3.5 px-4 bg-emerald-900 hover:bg-emerald-800 text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-lg transition duration-200">
                         Sign in
                     </button>
                 </div>
@@ -88,7 +88,7 @@
                 <div class="text-center pt-4">
                     <p class="text-xs text-slate-500">
                         Don't have an account? 
-                        <a href="{{ route('register') }}" class="font-bold text-blue-600 hover:underline">
+                        <a href="{{ route('register') }}" class="font-bold text-emerald-700 hover:underline">
                             Create an account
                         </a>
                     </p>
@@ -97,6 +97,6 @@
         </div>
 
         <!-- Decorative Bottom Right Curved Blue Shape -->
-        <div class="absolute -bottom-12 -right-12 w-32 h-32 bg-blue-500 rounded-full z-0 opacity-80 pointer-events-none"></div>
+        <div class="absolute -bottom-12 -right-12 w-32 h-32 bg-emerald-700 rounded-full z-0 opacity-20 pointer-events-none"></div>
     </div>
 </x-guest-layout>

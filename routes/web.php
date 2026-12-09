@@ -4,11 +4,14 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SeniorController;
 use App\Http\Controllers\AssistanceController;
 use App\Http\Controllers\BenefitController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ResidentVerificationController;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    if (auth()->check()) {
-        return redirect()->route(auth()->user()->role === 'resident' ? 'resident.dashboard' : 'dashboard');
+    if (Auth::check()) {
+        return redirect()->route(Auth::user()?->role === 'resident' ? 'resident.dashboard' : 'dashboard');
     }
 
     return redirect()->route('login');
@@ -20,25 +23,40 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-Route::middleware(['auth', 'role:resident'])->prefix('resident')->name('resident.')->group(function () {
-    Route::view('/dashboard', 'resident.dashboard')->name('dashboard');
+Route::get('/dashboard', [DashboardController::class, 'index'])
+    ->middleware('auth')
+    ->name('dashboard');
+
+Route::get('/resident-verification', [ResidentVerificationController::class, 'index'])
+    ->middleware('auth')
+    ->name('resident.verification');
+
+Route::get('/senior-link-requests', [ResidentVerificationController::class, 'index'])
+    ->middleware('auth')
+    ->name('senior-link-requests');
+
+Route::middleware('auth')->prefix('resident')->name('resident.')->group(function () {
+    Route::post('/senior-link-request', [ResidentVerificationController::class, 'requestLink'])->name('senior-link.request');
+    Route::post('/assistance-requests', [AssistanceController::class, 'storeResident'])->name('assistance.store');
+    Route::get('/assistance-requests', function () {
+        if (Auth::user()?->role !== 'resident') {
+            return redirect()->route('dashboard');
+        }
+
+        return view('resident.assistance');
+    })->name('assistance.index');
+
+    Route::get('/dashboard', [DashboardController::class, 'resident'])->name('dashboard');
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
 Route::middleware(['auth', 'role:admin,super_admin'])->group(function () {
-    Route::get('/dashboard', function () {
-        $seniors = \App\Models\Senior::latest()->get();
-        $totalSeniors = $seniors->count();
-        $pendingRequests = \App\Models\AssistanceRequest::where('status', 'Pending')->count();
-        $benefitsDistributed = \App\Models\BenefitRelease::count();
-
-        return view('dashboard', compact('seniors', 'totalSeniors', 'pendingRequests', 'benefitsDistributed'));
-    })->name('dashboard');
+    Route::post('/resident-verification/{resident}/verify', [ResidentVerificationController::class, 'verify'])->name('resident.verification.verify');
+    Route::post('/resident-verification/{resident}/reject', [ResidentVerificationController::class, 'reject'])->name('resident.verification.reject');
 
     Route::get('/seniors', [SeniorController::class, 'index'])->name('seniors.index');
-    Route::post('/seniors', [SeniorController::class, 'store'])->name('seniors.store');
 
     Route::get('/assistance-requests', [AssistanceController::class, 'index'])->name('assistance.index');
     Route::post('/assistance-requests', [AssistanceController::class, 'store'])->name('assistance.store');

@@ -1,15 +1,15 @@
 <x-app-layout>
-    <div x-data="{ openAssistanceModal: {{ $errors->any() ? 'true' : 'false' }} }" class="py-8 bg-slate-50 min-h-screen">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
+    <div x-data="{ openAssistanceModal: {{ $errors->any() ? 'true' : 'false' }} }" class="portal-shell">
+        <div class="portal-content space-y-6">
             
             <!-- Page Header -->
-            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/80 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="portal-page-header">
                 <div>
-                    <h2 class="text-2xl font-bold text-slate-800">Assistance Requests</h2>
-                    <p class="text-xs text-slate-500 mt-1">Overview and management of all submitted assistance requests</p>
+                    <p class="portal-eyebrow">Support services</p><h1 class="portal-page-title">Assistance requests</h1>
+                    <p class="portal-page-description">Review and manage submitted requests for community support.</p>
                 </div>
-                <button @click="openAssistanceModal = true" type="button" class="px-5 py-3 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white text-xs font-bold uppercase tracking-wider rounded-xl shadow-md transition duration-150 flex items-center gap-2 cursor-pointer">
-                    <span>+ New Assistance Request</span>
+                <button @click="openAssistanceModal = true" type="button" class="portal-primary-button cursor-pointer">
+                    <span aria-hidden="true">＋</span><span>New request</span>
                 </button>
             </div>
 
@@ -22,9 +22,9 @@
             @endif
 
             <!-- ASSISTANCE REQUESTS TABLE LIST -->
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+            <div class="portal-surface overflow-hidden">
                 <div class="overflow-x-auto">
-                    <table class="w-full text-sm text-left text-slate-600">
+                    <table class="portal-table">
                         <thead class="text-[11px] font-bold text-slate-500 uppercase bg-slate-50 border-b border-slate-100">
                             <tr>
                                 <th class="px-6 py-4">Senior Name</th>

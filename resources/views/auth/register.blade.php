@@ -1,4 +1,5 @@
 <x-guest-layout>
+    <div class="portal-surface mx-auto max-w-md p-7 sm:p-9">
     <div class="text-center mb-6">
         <h2 class="text-2xl font-bold text-slate-800 tracking-wide uppercase">Create Account</h2>
         <p class="text-sm text-slate-500 mt-1">Register for System Access</p>
@@ -54,4 +55,5 @@
             </p>
         </div>
     </form>
+    </div>
 </x-guest-layout>

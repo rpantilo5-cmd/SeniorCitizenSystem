@@ -10,6 +10,7 @@ class AssistanceRequest extends Model
     use HasFactory;
 
     protected $fillable = [
+        'user_id',
         'senior_id',
         'request_type',
         'details',
@@ -22,5 +23,10 @@ class AssistanceRequest extends Model
     public function senior()
     {
         return $this->belongsTo(Senior::class);
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
     }
 }
