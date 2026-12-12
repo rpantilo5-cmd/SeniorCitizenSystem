@@ -16,6 +16,16 @@ test('valid credentials return a bearer token that can access protected API rout
         ->getJson('/api/resident/dashboard')
         ->assertOk()
         ->assertJsonPath('data.email', $user->email);
+
+    $this->withToken($response->json('token'))
+        ->getJson('/api/user')
+        ->assertOk()
+        ->assertJsonPath('data.role', 'resident');
+
+    $this->withToken($response->json('token'))
+        ->getJson('/api/guardian/dashboard')
+        ->assertOk()
+        ->assertJsonPath('data.email', $user->email);
 });
 
 test('invalid API login credentials are rejected', function () {
@@ -44,7 +54,16 @@ test('admin tokens can access only admin API routes', function () {
         ->assertForbidden();
 
     $this->withToken($token)
+        ->getJson('/api/guardian/dashboard')
+        ->assertForbidden();
+
+    $this->withToken($token)
         ->getJson('/api/profile')
+        ->assertOk()
+        ->assertJsonPath('data.role', 'admin');
+
+    $this->withToken($token)
+        ->getJson('/api/guardian')
         ->assertOk()
         ->assertJsonPath('data.role', 'admin');
 });
@@ -66,10 +85,24 @@ test('resident tokens can access only resident API routes', function () {
         ->getJson('/api/profile')
         ->assertOk()
         ->assertJsonPath('data.email', $resident->email);
+
+    $this->withToken($token)
+        ->getJson('/api/guardian')
+        ->assertOk()
+        ->assertJsonPath('data.role', 'resident');
 });
 
 test('protected API routes return JSON unauthorized without a bearer token', function () {
     $this->getJson('/api/admin/dashboard')
         ->assertUnauthorized()
         ->assertJsonPath('message', 'Unauthenticated.');
+
+    $this->getJson('/api/user')
+        ->assertUnauthorized();
+
+    $this->getJson('/api/guardian')
+        ->assertUnauthorized();
+
+    $this->getJson('/api/guardian/dashboard')
+        ->assertUnauthorized();
 });

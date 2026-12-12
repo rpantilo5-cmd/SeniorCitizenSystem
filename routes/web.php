@@ -3,6 +3,7 @@
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SeniorController;
 use App\Http\Controllers\AssistanceController;
+use App\Http\Controllers\AssistanceRequestController;
 use App\Http\Controllers\BenefitController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ResidentVerificationController;
@@ -58,8 +59,11 @@ Route::middleware(['auth', 'role:admin,super_admin'])->group(function () {
 
     Route::get('/seniors', [SeniorController::class, 'index'])->name('seniors.index');
 
-    Route::get('/assistance-requests', [AssistanceController::class, 'index'])->name('assistance.index');
-    Route::post('/assistance-requests', [AssistanceController::class, 'store'])->name('assistance.store');
+    Route::get('/assistance-requests', [AssistanceRequestController::class, 'create'])->name('assistance.index');
+    Route::post('/assistance-requests', [AssistanceRequestController::class, 'store'])->name('assistance.store');
+    Route::patch('/assistance-requests/{assistance}', [AssistanceController::class, 'update'])->name('assistance.update');
+    Route::post('/assistance-requests/{assistance}/approve', [AssistanceController::class, 'approve'])->name('assistance.approve');
+    Route::post('/assistance-requests/{assistance}/reject', [AssistanceController::class, 'reject'])->name('assistance.reject');
 
     Route::get('/benefit-releases', [BenefitController::class, 'index'])->name('benefits.index');
     Route::post('/benefit-releases', [BenefitController::class, 'store'])->name('benefits.store');

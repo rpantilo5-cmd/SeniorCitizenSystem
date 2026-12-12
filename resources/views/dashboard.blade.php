@@ -27,6 +27,93 @@
                     <p class="portal-metric-value">{{ $benefitsDistributed ?? 0 }}</p><span class="portal-metric-foot">Open the release log <span aria-hidden="true">→</span></span>
                 </a>
             </div>
+
+            <section aria-labelledby="dashboard-analytics-title">
+                <div class="analytics-section-heading">
+                    <div>
+                        <h2 id="dashboard-analytics-title">Analytics</h2>
+                        <p>Trends across senior records, assistance requests and benefit releases.</p>
+                    </div>
+                    <span>Updated {{ now()->format('M j, Y') }}</span>
+                </div>
+
+                <div class="grid grid-cols-1 gap-6 xl:grid-cols-3">
+                    <section class="portal-surface analytics-card" aria-labelledby="age-analytics-title">
+                        <div class="analytics-card-heading">
+                            <div>
+                                <h3 id="age-analytics-title">Senior age groups</h3>
+                                <p>{{ number_format($totalSeniors) }} registered seniors</p>
+                            </div>
+                            <span class="analytics-card-icon" aria-hidden="true">65+</span>
+                        </div>
+                        @php($maxAgeCount = max(1, max(array_column($ageBands, 'count'))))
+                        @if($totalSeniors === 0)
+                            <p class="analytics-empty">No senior records to analyze yet.</p>
+                        @else
+                            <div class="analytics-bars">
+                                @foreach($ageBands as $band)
+                                    <div class="analytics-bar-row">
+                                        <div class="analytics-bar-label"><span>{{ $band['label'] }}</span><strong>{{ number_format($band['count']) }}</strong></div>
+                                        <div class="analytics-bar-track" role="progressbar" aria-label="{{ $band['label'] }} years" aria-valuemin="0" aria-valuemax="{{ $maxAgeCount }}" aria-valuenow="{{ $band['count'] }}">
+                                            <span style="width: {{ round($band['count'] / $maxAgeCount * 100) }}%;background:#3b9468"></span>
+                                        </div>
+                                    </div>
+                                @endforeach
+                            </div>
+                        @endif
+                    </section>
+
+                    <section class="portal-surface analytics-card" aria-labelledby="request-analytics-title">
+                        <div class="analytics-card-heading">
+                            <div>
+                                <h3 id="request-analytics-title">Assistance requests</h3>
+                                <p>{{ number_format($requestStatusAnalytics->sum('count')) }} total requests by status</p>
+                            </div>
+                            <span class="analytics-card-icon" aria-hidden="true">↗</span>
+                        </div>
+                        @php($maxRequestCount = max(1, $requestStatusAnalytics->max('count')))
+                        @if($requestStatusAnalytics->sum('count') === 0)
+                            <p class="analytics-empty">No assistance requests to analyze yet.</p>
+                        @else
+                            <div class="analytics-bars">
+                                @foreach($requestStatusAnalytics as $status)
+                                    <div class="analytics-bar-row">
+                                        <div class="analytics-bar-label"><span>{{ $status['label'] }}</span><strong>{{ number_format($status['count']) }}</strong></div>
+                                        <div class="analytics-bar-track" role="progressbar" aria-label="{{ $status['label'] }} assistance requests" aria-valuemin="0" aria-valuemax="{{ $maxRequestCount }}" aria-valuenow="{{ $status['count'] }}">
+                                            <span style="width: {{ round($status['count'] / $maxRequestCount * 100) }}%;background:{{ $status['color'] }}"></span>
+                                        </div>
+                                    </div>
+                                @endforeach
+                            </div>
+                        @endif
+                    </section>
+
+                    <section class="portal-surface analytics-card" aria-labelledby="release-analytics-title">
+                        <div class="analytics-card-heading">
+                            <div>
+                                <h3 id="release-analytics-title">Benefit releases</h3>
+                                <p>Monthly releases for the last six months</p>
+                            </div>
+                            <span class="analytics-card-icon" aria-hidden="true">₱</span>
+                        </div>
+                        @php($maxReleaseCount = max(1, $monthlyReleases->max('count')))
+                        @if($monthlyReleases->sum('count') === 0)
+                            <p class="analytics-empty">No benefit releases in the last six months.</p>
+                        @else
+                            <div class="analytics-bars">
+                                @foreach($monthlyReleases as $month)
+                                    <div class="analytics-bar-row">
+                                        <div class="analytics-bar-label"><span>{{ $month['label'] }}</span><strong>{{ number_format($month['count']) }}</strong></div>
+                                        <div class="analytics-bar-track" role="progressbar" aria-label="{{ $month['label'] }} benefit releases" aria-valuemin="0" aria-valuemax="{{ $maxReleaseCount }}" aria-valuenow="{{ $month['count'] }}">
+                                            <span style="width: {{ round($month['count'] / $maxReleaseCount * 100) }}%;background:#4f86b3"></span>
+                                        </div>
+                                    </div>
+                                @endforeach
+                            </div>
+                        @endif
+                    </section>
+                </div>
+            </section>
         </div>
     </section>
 </x-app-layout>

@@ -50,35 +50,59 @@ class AssistanceController extends Controller
         return view('assistance.index', compact('requests', 'seniors'));
     }
 
-    public function store(Request $request)
+    public function update(Request $request, AssistanceRequest $assistance): RedirectResponse
     {
-        // 1. Basic Validation
-        $request->validate([
-            'senior_id'    => 'required|exists:seniors,id',
+        $validated = $request->validate([
+            'senior_id' => ['required', 'exists:seniors,id'],
+            'request_type' => ['required', 'string', 'max:255'],
+            'details' => ['nullable', 'string', 'max:2000'],
+        ]);
+
+        $assistance->update($validated);
+
+        return redirect()->route('assistance.index')->with('success', 'Assistance Request updated successfully!');
+    }
+
+    public function approve(AssistanceRequest $assistance): RedirectResponse
+    {
+        $assistance->update(['status' => 'Approved']);
+
+        return redirect()->route('assistance.index')->with('success', 'Assistance Request approved successfully!');
+    }
+
+    public function reject(AssistanceRequest $assistance): RedirectResponse
+    {
+        $assistance->update(['status' => 'Rejected']);
+
+        return redirect()->route('assistance.index')->with('success', 'Assistance Request rejected successfully!');
+    }
+
+    public function store(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'senior_id' => 'required|exists:seniors,id',
             'request_type' => 'required|string|max:255',
-            'details'      => 'nullable|string',
+            'details' => 'nullable|string',
         ], [
-            'senior_id.required'    => 'Please select a senior citizen.',
+            'senior_id.required' => 'Please select a senior citizen.',
             'request_type.required' => 'Please select a request type.',
         ]);
 
-        // 2. Prevent Duplicate Pending Request for the Same Senior and Request Type
-        $exists = AssistanceRequest::where('senior_id', $request->senior_id)
-            ->where('request_type', $request->request_type)
+        $exists = AssistanceRequest::where('senior_id', $validated['senior_id'])
+            ->where('request_type', $validated['request_type'])
             ->where('status', 'Pending')
             ->exists();
 
         if ($exists) {
             return redirect()->back()
                 ->withInput()
-                ->withErrors(['duplicate' => 'Warning: This senior citizen ALREADY has a pending request for (' . $request->request_type . ')! Duplicate request prevented.']);
+                ->withErrors(['duplicate' => 'Warning: This senior citizen ALREADY has a pending request for (' . $validated['request_type'] . ')! Duplicate request prevented.']);
         }
 
-        // 3. Save if valid
         AssistanceRequest::create([
-            'senior_id'    => $request->senior_id,
-            'request_type' => $request->request_type,
-            'details'      => $request->details,
+            'senior_id' => $validated['senior_id'],
+            'request_type' => $validated['request_type'],
+            'details' => $validated['details'] ?? null,
             'status'       => 'Pending',
         ]);
 

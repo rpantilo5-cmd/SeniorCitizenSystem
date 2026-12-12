@@ -42,8 +42,11 @@ Newly registered accounts are always assigned the `resident` role by the server;
 | `POST` | `/api/logout` | Authenticated; revokes the current token |
 | `GET` | `/api/admin/dashboard` | `admin` or `super_admin` |
 | `GET` | `/api/resident/dashboard` | `resident` |
+| `GET` | `/api/external-products` | Public; returns 10 products from DummyJSON |
 
 The API uses Laravel Sanctum and the same `users.role` values as the web application. Protected routes require a valid `Authorization: Bearer <token>` header. Send `Accept: application/json` so authentication and authorization errors are returned as JSON (`401` for no/invalid token and `403` for a role mismatch).
+
+The external product integration reads its base URL from `DUMMYJSON_BASE_URL` in `.env` (default: `https://dummyjson.com`). It requests 10 products with connection and response timeouts and retries. A successful response contains each product's `id`, `name`, and `price`; provider failures return a JSON error with status `502` or `503`.
 
 ## Test with Postman
 
@@ -67,6 +70,7 @@ The API uses Laravel Sanctum and the same `users.role` values as the web applica
 5. For protected requests, select **Authorization → Bearer Token** and paste the token. Keep `Accept: application/json` enabled.
 6. To reproduce the role checks, try `GET /api/admin/dashboard` and `GET /api/resident/dashboard` with an administrator token, then repeat with a resident token. A role mismatch returns `403`; choose **No Auth** to verify the `401` response.
 7. Test the endpoint available to either signed-in role with `GET /api/profile`.
+8. Test the product integration with `GET /api/external-products`; no bearer token is required. A successful response contains 10 mapped products.
 
 Use the credentials of accounts in your local database. A resident account can be created through the web registration page. Do not share screenshots containing passwords or bearer tokens.
 
@@ -93,6 +97,7 @@ Run the API authorization tests:
 
 ```powershell
 php artisan test tests/Feature/Api/ApiAuthorizationTest.php
+php artisan test tests/Feature/Api/ExternalProductControllerTest.php
 ```
 
 Run all tests with `php artisan test`.
